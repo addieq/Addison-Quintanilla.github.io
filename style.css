@@ -707,7 +707,6 @@ textarea:focus {
         color: var(--black);
         padding: 0 var(--gutter);
         font-size: .9rem
-        text-align: center;
     }
     
     footer hr {
@@ -717,6 +716,7 @@ textarea:focus {
     footer p {
         margin: 0;
         padding: 1.5rem 0
+        text-align: center;
     }
     
     /* =============================
