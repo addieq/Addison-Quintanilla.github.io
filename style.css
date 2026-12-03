@@ -580,7 +580,12 @@ figcaption {
 #contact {
     background: var(--black);
     color: var(--pink-100);
-    overflow: hidden
+    overflow: hidden;
+    min-height: calc(100vh - var(--nav-h));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
 }
 
 #contact::before {
@@ -657,171 +662,171 @@ textarea:hover {
 input:focus,
 textarea:focus {
     outline: none;
-        border-color: var(--pink-400);
-        background: rgba(255, 255, 255, .1);
-        box-shadow: 0 0 0 5px rgba(255, 148, 180, .2);
-        transform: translateY(-2px);
-    }
-    
-    button {
-        position: relative;
-        overflow: hidden;
-        font: inherit;
-        font-weight: 700;
-        cursor: pointer;
-        padding: .95rem 2.2rem;
-        border: 0;
-        border-radius: 999px;
-        background: var(--pink-200);
-        color: var(--black);
-        transition: transform .35s var(--ease), box-shadow .35s var(--ease), color .3s;
-        z-index: 0;
-    }
-    
-    button::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: -1;
-        background: linear-gradient(100deg, var(--pink-400), var(--lilac));
-        transform: translateX(-101%);
-        transition: transform .5s var(--ease);
-    }
-    
-    button:hover {
-        transform: translateY(-3px);
-        box-shadow: var(--shadow)
-    }
-    
-    button:hover::before {
-        transform: translateX(0)
-    }
-    
-    button:active {
-        transform: translateY(0) scale(.98)
-    }
-    
-    /* ---------- FOOTER ---------- */
-    footer {
-        background: var(--pink-200);
-        color: var(--black);
-        padding: 0 var(--gutter);
-        font-size: .9rem
-    }
-    
-    footer hr {
-        display: none
-    }
-    
-    footer p {
-        margin: 0;
-        padding: 1.5rem 0
-        text-align: center;
-    }
-    
-    /* =============================
+    border-color: var(--pink-400);
+    background: rgba(255, 255, 255, .1);
+    box-shadow: 0 0 0 5px rgba(255, 148, 180, .2);
+    transform: translateY(-2px);
+}
+
+button {
+    position: relative;
+    overflow: hidden;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    padding: .95rem 2.2rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--pink-200);
+    color: var(--black);
+    transition: transform .35s var(--ease), box-shadow .35s var(--ease), color .3s;
+    z-index: 0;
+}
+
+button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(100deg, var(--pink-400), var(--lilac));
+    transform: translateX(-101%);
+    transition: transform .5s var(--ease);
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow)
+}
+
+button:hover::before {
+    transform: translateX(0)
+}
+
+button:active {
+    transform: translateY(0) scale(.98)
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+    background: var(--pink-200);
+    color: var(--black);
+    padding: 0 var(--gutter);
+    font-size: .9rem;
+    text-align: center
+}
+
+footer hr {
+    display: none
+}
+
+footer p {
+    margin: 0 auto;
+    padding: 1.5rem 0
+}
+
+/* =============================
        MOTION
        ========================== */
-    @keyframes float-a {
-    
-        0%,
-        100% {
-            transform: translate(0, 0) scale(1)
+@keyframes float-a {
+
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1)
+    }
+
+    50% {
+        transform: translate(-5rem, 4rem) scale(1.12)
+    }
+}
+
+@keyframes float-b {
+
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1)
+    }
+
+    50% {
+        transform: translate(5rem, -4rem) scale(1.1)
+    }
+}
+
+@keyframes shimmer {
+    to {
+        background-position: -250% 0
+    }
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(2rem)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+@keyframes grow {
+    to {
+        transform: scaleX(1)
+    }
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(3rem) scale(.98)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+@media (prefers-reduced-motion:no-preference) {
+
+    #home h1 {
+        animation: shimmer 9s linear infinite, rise 1s var(--ease) both
+    }
+
+    #home>p:first-of-type {
+        animation: rise 1s .15s var(--ease) both
+    }
+
+    #home>p:last-of-type {
+        animation: rise 1s .3s var(--ease) both
+    }
+
+    @supports (animation-timeline:view()) {
+        body::before {
+            animation: grow linear both;
+            animation-timeline: scroll(root)
         }
-    
-        50% {
-            transform: translate(-5rem, 4rem) scale(1.12)
+
+        #about>*,
+        #work article,
+        #case-studies article,
+        #contact>* {
+            animation: reveal linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 35%;
         }
     }
-    
-    @keyframes float-b {
-    
-        0%,
-        100% {
-            transform: translate(0, 0) scale(1)
-        }
-    
-        50% {
-            transform: translate(5rem, -4rem) scale(1.1)
-        }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    html {
+        scroll-behavior: auto
     }
-    
-    @keyframes shimmer {
-        to {
-            background-position: -250% 0
-        }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition-duration: .01ms !important
     }
-    
-    @keyframes rise {
-        from {
-            opacity: 0;
-            transform: translateY(2rem)
-        }
-    
-        to {
-            opacity: 1;
-            transform: none
-        }
-    }
-    
-    @keyframes grow {
-        to {
-            transform: scaleX(1)
-        }
-    }
-    
-    @keyframes reveal {
-        from {
-            opacity: 0;
-            transform: translateY(3rem) scale(.98)
-        }
-    
-        to {
-            opacity: 1;
-            transform: none
-        }
-    }
-    
-    @media (prefers-reduced-motion:no-preference) {
-    
-        #home h1 {
-            animation: shimmer 9s linear infinite, rise 1s var(--ease) both
-        }
-    
-        #home>p:first-of-type {
-            animation: rise 1s .15s var(--ease) both
-        }
-    
-        #home>p:last-of-type {
-            animation: rise 1s .3s var(--ease) both
-        }
-    
-        @supports (animation-timeline:view()) {
-            body::before {
-                animation: grow linear both;
-                animation-timeline: scroll(root)
-            }
-    
-            #about>*,
-            #work article,
-            #case-studies article,
-            #contact>* {
-                animation: reveal linear both;
-                animation-timeline: view();
-                animation-range: entry 0% entry 35%;
-            }
-        }
-    }
-    
-    @media (prefers-reduced-motion:reduce) {
-        html {
-            scroll-behavior: auto
-        }
-    
-        *,
-        *::before,
-        *::after {
-            animation: none !important;
-            transition-duration: .01ms !important
-        }
-    }
+}
