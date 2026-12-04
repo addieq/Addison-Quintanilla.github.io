@@ -56,6 +56,8 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
+html,body{overflow-x:clip}
+
 ::selection {
     background: var(--rose);
     color: var(--white)
