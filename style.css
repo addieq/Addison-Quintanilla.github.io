@@ -1044,7 +1044,7 @@ footer p {
 }
 
 .carousel:has(#ads-full:checked) {
-    --wide:75vw;
+    --wide:min(80vw,66rem);
     width: var(--wide);
     max-width: none;
     margin-left: calc(50% - var(--wide) / 2);
