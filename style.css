@@ -959,6 +959,7 @@ footer p {
 #ad2:checked~.carousel-viewport .carousel-track {
     transform: translateX(-100%)
 }
+
 #ad3:checked~.carousel-viewport .carousel-track {
     transform: translateX(-200%)
 }
@@ -973,9 +974,7 @@ footer p {
 
 #ad1:checked~.carousel-dots label[for="ad1"],
 #ad2:checked~.carousel-dots label[for="ad2"],
-#ad3:checked~.carousel-dots label[for="ad3"] 
-#ad4:checked~.carousel-dots label[for="ad4"]
-#ad5:checked~.carousel-dots label[for="ad5"] {
+#ad3:checked~.carousel-dots label[for="ad3"] #ad4:checked~.carousel-dots label[for="ad4"] #ad5:checked~.carousel-dots label[for="ad5"] {
     width: 2rem;
     background: var(--rose)
 }
@@ -988,6 +987,7 @@ footer p {
     outline: 3px solid var(--rose);
     outline-offset: 3px;
 }
+
 .sr {
     position: absolute;
     width: 1px;
@@ -995,4 +995,105 @@ footer p {
     overflow: hidden;
     clip: rect(0 0 0 0);
     white-space: nowrap;
+}
+
+.carousel .expand {
+    position: absolute;
+    top: .75rem;
+    right: .75rem;
+    z-index: 5;
+    padding: .5rem 1rem;
+    margin: 0;
+    border-radius: 999px;
+    background: rgba(14, 13, 16, .8);
+    color: var(--pink-200);
+    font-size: .9rem;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    transition: background .3s, color .3s, transform .35s var(--ease);
+}
+
+.carousel .expand:hover {
+    background: var(--rose);
+    color: var(--white);
+    transform: scale(1.06)
+}
+
+.expand-close {
+    display: none
+}
+
+#ads-full:focus-visible~.expand {
+    outline: 3px solid var(--rose);
+    outline-offset: 3px
+}
+
+.carousel .zoom {
+    display: block;
+    margin: 0;
+    cursor: zoom-in
+}
+
+#ads-full:checked~.expand .expand-open {
+    display: none
+}
+
+#ads-full:checked~.expand .expand-close {
+    display: inline
+}
+
+.carousel:has(#ads-full:checked) {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    max-width: none;
+    margin: 0;
+    padding: 4rem 1rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: rgba(14, 13, 16, .96);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    animation: fs-in .5s var(--ease);
+}
+
+.carousel:has(#ads-full:checked) .carousel-viewport {
+    width: min(100%, 80rem);
+    margin: 0 auto;
+    border-color: rgba(255, 208, 222, .25);
+}
+
+.carousel:has(#ads-full:checked) .slide img {
+    height: calc(100vh - 12rem)
+}
+
+.carousel:has(#ads-full:checked) .zoom {
+    cursor: zoom-out
+}
+
+.carousel:has(#ads-full:checked) .arrow {
+    top: calc((100vh - 12rem) / 2 - 1.5rem)
+}
+
+.carousel:has(#ads-full:checked) .carousel-dots {
+    margin-top: 1.25rem
+}
+
+/* stop the page behind from scrolling */
+body:has(#ads-full:checked) {
+    overflow: hidden
+}
+
+@keyframes fs-in {
+    from {
+        opacity: 0;
+        transform: scale(.97)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
 }
