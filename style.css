@@ -958,14 +958,18 @@ button::before {
     
     #ad1:checked~.carousel-dots label[for="ad1"],
     #ad2:checked~.carousel-dots label[for="ad2"],
-    #ad3:checked~.carousel-dots label[for="ad3"] {
+    #ad3:checked~.carousel-dots label[for="ad3"]
+    #ad4:checked~.carousel-dots label[for="ad4"]
+    #ad5:checked~.carousel-dots label[for="ad5"] {
         width: 2rem;
         background: var(--rose)
     }
     
     #ad1:focus-visible~.carousel-dots label[for="ad1"],
     #ad2:focus-visible~.carousel-dots label[for="ad2"],
-    #ad3:focus-visible~.carousel-dots label[for="ad3"] {
+    #ad3:focus-visible~.carousel-dots label[for="ad3"],
+    #ad4:focus-visible~.carousel-dots label[for="ad4"],
+    #ad5:focus-visible~.carousel-dots label[for="ad5"] {
         outline: 3px solid var(--rose);
         outline-offset: 3px;
     }
