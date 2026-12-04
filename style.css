@@ -1,6 +1,7 @@
-/*==========================================================ROOTS: change colors,
-fonts,
-and spacing here==========================================================*/:root {
+/*==========================================================
+ROOTS: change colors,fonts,and spacing here
+==========================================================*/
+:root {
     /* pinks */
     --pink-50: #fff6f9;
     --pink-100: #ffe8ef;
@@ -1043,51 +1044,34 @@ footer p {
 }
 
 .carousel:has(#ads-full:checked) {
-    position: fixed;
-    inset: 0;
-    z-index: 200;
+    --wide: min(94vw, 80rem);
+    width: var(--wide);
     max-width: none;
-    margin: 0;
-    padding: 4rem 1rem 1.5rem;
-    display: flex;
-    flex-direction: column;
-    overflow-y: auto;
-    background: rgba(14, 13, 16, .96);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
+    margin-left: calc(50% - var(--wide) / 2);
     animation: fs-in .5s var(--ease);
 }
 
 .carousel:has(#ads-full:checked) .carousel-viewport {
-    width: min(100%, 80rem);
-    margin: auto;
-    border-color: rgba(255, 208, 222, .25);
+    background: var(--black);
+    border-color: var(--black);
 }
 
-.carousel:has(#ads-full:checked) .zoom {
-    display: flex;
-    height: calc(100vh - 12rem);
-    overflow-y: auto;
-    cursor: zoom-out;
+.carousel:has(#ads-full:checked) .carousel-track {
+    align-items: flex-start
 }
 
 .carousel:has(#ads-full:checked) .slide img {
-    width: 100%;
     height: auto;
-    margin: auto;
+    max-height: none;
     object-fit: initial;
 }
 
+.carousel:has(#ads-full:checked) .zoom {
+    cursor: zoom-out
+}
+
 .carousel:has(#ads-full:checked) .arrow {
-    top: calc((100vh - 12rem) / 2 - 1.5rem)
-}
-
-.carousel:has(#ads-full:checked) .carousel-dots {
-    margin: 1.25rem 0 0
-}
-
-body:has(#ads-full:checked) {
-    overflow: hidden
+    top: 40%
 }
 
 @keyframes fs-in {
