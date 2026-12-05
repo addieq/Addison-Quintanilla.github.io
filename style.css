@@ -1026,16 +1026,18 @@ footer p {
     display: none
 }
 
-#ads-full:focus-visible~.expand {
-    outline: 3px solid var(--rose);
-    outline-offset: 3px
-}
 
 .carousel .zoom {
     display: block;
     margin: 0;
     cursor: zoom-in
 }
+
+#ads-full:focus-visible~.expand {
+    outline: 3px solid var(--rose);
+    outline-offset: 3px
+}
+
 
 #ads-full:checked~.expand .expand-open {
     display: none
@@ -1073,6 +1075,52 @@ footer p {
 }
 
 .carousel:has(#ads-full:checked) .arrow {
+    top: 40%
+}
+
+/*----Second Carousel----*/
+#camp-full:focus-visible~.expand {
+    outline: 3px solid var(--rose);
+    outline-offset: 3px
+}
+
+
+#camp-full:checked~.expand .expand-open {
+    display: none
+}
+
+#camp-full:checked~.expand .expand-close {
+    display: inline
+}
+
+.carousel:has(#camp-full:checked) {
+    --wide:min(75vw, calc(100vw - 3rem));
+    width: var(--wide);
+    max-width: none;
+    margin-left: calc(50% - var(--wide) / 2);
+    animation: fs-in .5s var(--ease);
+}
+
+.carousel:has(#camp-full:checked) .carousel-viewport {
+    background: var(--black);
+    border-color: var(--black);
+}
+
+.carousel:has(#camp-full:checked) .carousel-track {
+    align-items: flex-start
+}
+
+.carousel:has(#camp-full:checked) .slide img {
+    height: auto;
+    max-height: none;
+    object-fit: initial;
+}
+
+.carousel:has(#camp-full:checked) .zoom {
+    cursor: zoom-out
+}
+
+.carousel:has(#camp-full:checked) .arrow {
     top: 40%
 }
 
