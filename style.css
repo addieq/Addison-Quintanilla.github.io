@@ -56,7 +56,10 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
-html,body{overflow-x:clip}
+html,
+body {
+    overflow-x: clip
+}
 
 ::selection {
     background: var(--rose);
@@ -1048,7 +1051,7 @@ footer p {
 }
 
 .carousel:has(#ads-full:checked) {
-    --wide:min(75vw, calc(100vw - 3rem));
+    --wide: min(75vw, calc(100vw - 3rem));
     width: var(--wide);
     max-width: none;
     margin-left: calc(50% - var(--wide) / 2);
@@ -1079,11 +1082,29 @@ footer p {
 }
 
 /*----Second Carousel----*/
+#camp2:checked~.carousel-viewport .carousel-track {
+    transform: translateX(-100%)
+}
+
+/* active dot */
+#camp1:checked~.carousel-dots label[for="camp1"],
+#camp2:checked~.carousel-dots label[for="camp2"] {
+    width: 2rem;
+    background: var(--rose);
+}
+
+/* keyboard focus ring on the matching dot */
+#camp1:focus-visible~.carousel-dots label[for="camp1"],
+#camp2:focus-visible~.carousel-dots label[for="camp2"] {
+    outline: 3px solid var(--rose);
+    outline-offset: 3px;
+}
+
+/* expand button: swap "Expand" and "Close" */
 #camp-full:focus-visible~.expand {
     outline: 3px solid var(--rose);
     outline-offset: 3px
 }
-
 
 #camp-full:checked~.expand .expand-open {
     display: none
@@ -1093,8 +1114,9 @@ footer p {
     display: inline
 }
 
+/* expanded: grows wider in place, the page keeps scrolling */
 .carousel:has(#camp-full:checked) {
-    --wide:min(75vw, calc(100vw - 3rem));
+    --wide: min(75vw, calc(100vw - 3rem));
     width: var(--wide);
     max-width: none;
     margin-left: calc(50% - var(--wide) / 2);
@@ -1122,6 +1144,12 @@ footer p {
 
 .carousel:has(#camp-full:checked) .arrow {
     top: 40%
+}
+
+@media (max-width:700px) {
+    .carousel:has(#camp-full:checked) {
+        --wide: calc(100vw - 3rem)
+    }
 }
 
 @keyframes fs-in {
