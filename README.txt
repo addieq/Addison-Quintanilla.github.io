@@ -1,4 +1,4 @@
-Live URL Link: 
+Live URL Link: https://addieq.github.io/Addison-Quintanilla.github.io/
 
 For this assignment I chose Option A: Portfolio Website. I created a one page, several section portfolio website that discusses three of projects of mine. 
 
